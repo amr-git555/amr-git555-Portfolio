@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alupana Murali Reddy — ECE &amp; VLSI Portfolio</title>
+  <meta name="description" content="Engineering portfolio of Alupana Murali Reddy, Electronics &amp; Communication Engineering undergraduate specializing in VLSI design, RTL modeling, and embedded systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: rgba(17, 17, 22, 0.88);
+      --surface-solid: #111116;
+      --surface-high: #1f1f28;
+      --surface-card: #17171e;
+      --ink: #f8fafc;
+      --muted: #a1a1aa;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-soft: rgba(255, 255, 255, 0.06);
+      --primary: #2ef2b8;
+      --on-primary: #02261c;
+      --primary-container: rgba(46, 242, 184, 0.14);
+      --secondary: #818cf8;
+      --secondary-container: rgba(129, 140, 248, 0.14);
+      --tertiary: #fcd34d;
+      --tertiary-container: rgba(252, 211, 77, 0.14);
+      --glow-a: rgba(46, 242, 184, 0.14);
+      --glow-b: rgba(129, 140, 248, 0.12);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --dock-bg: rgba(23, 23, 30, 0.82);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface: rgba(255, 255, 255, 0.90);
+      --surface-solid: #ffffff;
+      --surface-high: #e4e9f0;
+      --surface-card: #eef2f6;
+      --ink: #09090b;
+      --muted: #52525b;
+      --line: rgba(9, 9, 11, 0.10);
+      --line-soft: rgba(9, 9, 11, 0.06);
+      --primary: #059669;
+      --on-primary: #ffffff;
+      --primary-container: #d1fae5;
+      --secondary: #4f46e5;
+      --secondary-container: #e0e7ff;
+      --tertiary: #b45309;
+      --tertiary-container: #fef3c7;
+      --glow-a: rgba(5, 150, 105, 0.10);
+      --glow-b: rgba(79, 70, 229, 0.08);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --dock-bg: rgba(255, 255, 255, 0.86);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 88% 6%, var(--glow-a), transparent 42%),
+        radial-gradient(circle at 10% 42%, var(--glow-b), transparent 40%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 112px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-display { font-family: "Sora", "Inter", sans-serif; }
+    .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 72%, transparent);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      font-family: "Sora", sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand span { color: var(--primary); }
+    .topbar-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .icon-btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+
+    /* Shared Glass Bento */
+    .section { margin-top: 44px; scroll-margin-top: 84px; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .section-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-family: "Sora", sans-serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+    .pill-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-card);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .glass-card.mint-edge { border-color: color-mix(in srgb, var(--primary) 42%, var(--line)); }
+    .glass-card.iris-edge { border-color: color-mix(in srgb, var(--secondary) 45%, var(--line)); }
+    .glass-card.amber-edge { border-color: color-mix(in srgb, var(--tertiary) 45%, var(--line)); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #0b0b10;
+      border: 1px solid rgba(46, 242, 184, 0.32);
+      box-shadow: var(--shadow);
+      margin-top: 22px;
+      min-height: 360px;
+      display: flex;
+      align-items: stretch;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(9,9,11,0.94) 0%, rgba(9,9,11,0.78) 52%, rgba(9,9,11,0.22) 100%),
+        linear-gradient(180deg, rgba(9,9,11,0.12) 0%, rgba(9,9,11,0.88) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: clamp(24px, 4vw, 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pulse-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(24, 24, 32, 0.82);
+      border: 1px solid rgba(46, 242, 184, 0.42);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    .pulse-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2ef2b8;
+    }
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid #2ef2b8;
+      animation: pulseRing 1.8s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.7); opacity: 0.85; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    .hero-loc {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: #d4d4d8;
+    }
+    .hero h1 {
+      font-family: "Sora", sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: #f8fafc;
+      max-width: 520px;
+    }
+    .hero-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      color: #2ef2b8;
+      margin-top: 8px;
+    }
+    .hero-sub {
+      color: #d4d4d8;
+      max-width: 440px;
+      font-size: 0.96rem;
+      margin-top: 8px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #2ef2b8;
+      color: #02261c;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 500;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn-ghost:hover { border-color: #2ef2b8; background: rgba(46, 242, 184, 0.10); }
+    .btn-outline-theme {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 500;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-outline-theme:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Bento Grid */
+    .bento-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .bento-pad { padding: 20px; }
+    .stat-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .stat-val {
+      font-family: "Sora", sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin: 6px 0 4px;
+    }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+
+    .intern-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .intern-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--secondary-container);
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Project Showcase Cards */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .project-media {
+      position: relative;
+      height: 185px;
+      overflow: hidden;
+    }
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .project-card:hover .project-media img { transform: scale(1.04); }
+    .project-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(9,9,11,0.82) 100%);
+    }
+    .project-year {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(9,9,11,0.78);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #2ef2b8;
+    }
+    .project-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-high);
+      color: var(--muted);
+      border: 1px solid var(--line-soft);
+    }
+    .filter-chip {
+      font-family: "Inter", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .filter-chip.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .project-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    /* Interactive Simulators */
+    .sim-stage {
+      background: var(--surface-high);
+      border: 1px solid var(--line-soft);
+      border-radius: 18px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+    .bit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0;
+      flex-wrap: wrap;
+    }
+    .bit-group { display: flex; gap: 8px; }
+    .bit-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-high);
+      color: var(--ink);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .bit-btn:active { transform: scale(0.95); }
+    .bit-btn.high-a { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .bit-btn.high-b { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .flag-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    .flag-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--surface-high);
+      border: 1px solid var(--line-soft);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+    }
+    .flag-pill.on {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .code-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-high);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--primary);
+      overflow-x: auto;
+      white-space: pre;
+      border: 1px solid var(--line-soft);
+    }
+
+    /* Slider & Toggle */
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      margin: 10px 0;
+      cursor: pointer;
+    }
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-top: 1px solid var(--line-soft);
+      gap: 12px;
+    }
+    .toggle {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: var(--surface-high);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .toggle-track::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: var(--ink);
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+    .toggle input:checked + .toggle-track { background: var(--primary); border-color: var(--primary); }
+    .toggle input:checked + .toggle-track::before { transform: translateX(20px); background: var(--on-primary); }
+
+    /* Timeline & Lists */
+    .timeline-stack { display: flex; flex-direction: column; gap: 12px; }
+    .dot-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .progress-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-high);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-fill { height: 100%; border-radius: 999px; }
+
+    /* Contact Rows */
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface-high);
+      border: 1px solid var(--line-soft);
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .contact-row:hover { border-color: var(--primary); }
+    .pdf-frame {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    /* Radar wave animation */
+    @keyframes sonar {
+      0% { transform: scale(0.35); opacity: 0.9; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .sonar-arc { transform-box: fill-box; transform-origin: left center; animation: sonar 1.9s linear infinite; }
+    .sonar-arc.d2 { animation-delay: 0.63s; }
+    .sonar-arc.d3 { animation-delay: 1.26s; }
+
+    /* Floating Glass Capsule Dock */
+    .dock-wrap {
+      position: fixed;
+      bottom: 16px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 50;
+      padding: 0 16px;
+    }
+    .dock {
+      pointer-events: auto;
+      display: inline-flex;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--dock-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+    }
+    .dock a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .dock a.active {
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+    .dock a span { display: inline; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--surface-solid);
+      color: var(--ink);
+      border: 1px solid var(--primary);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 60;
+      box-shadow: var(--shadow);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 720px) {
+      .bento-2, .project-grid { grid-template-columns: 1fr; }
+      .dock a { padding: 0 12px; }
+      .dock a span { display: none; }
+      .dock a.active span { display: inline; }
+      .hero { min-height: 330px; }
+      .pdf-frame { height: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand">murali<span>.ece</span></a>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="shareBtn" title="Share portfolio" aria-label="Share portfolio">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" title="Toggle dark/light theme" aria-label="Toggle theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME / HERO -->
+    <section id="home" class="hero">
+      <img class="hero-bg" src="assets/hero_silicon.jpg" alt="3D frosted glass silicon wafer artwork" />
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <div class="hero-top">
+          <span class="pulse-pill"><span class="pulse-dot"></span>OPEN FOR 2026 ROLES</span>
+          <span class="hero-loc">Srikakulam, India</span>
+        </div>
+        <div>
+          <h1>Alupana<br />Murali Reddy</h1>
+          <div class="hero-tag">VLSI • RTL Design • Embedded Systems</div>
+          <p class="hero-sub">ECE undergraduate designing analog/digital ICs, Verilog datapaths, and autonomous hardware prototypes.</p>
+        </div>
+        <div class="btn-row">
+          <a href="#labs" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Explore Labs
+          </a>
+          <a href="#resume" class="btn-ghost">Resume PDF</a>
+          <a href="mailto:alupanamuralireddy@gmail.com" class="btn-ghost" aria-label="Email Murali">Email</a>
+          <a href="tel:+916301170237" class="btn-ghost" aria-label="Call Murali">Call</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO STATS -->
+    <section class="section" style="margin-top: 20px;">
+      <div class="bento-2">
+        <div class="glass-card mint-edge bento-pad">
+          <div class="stat-label" style="color: var(--primary);">B.TECH CGPA</div>
+          <div class="stat-val">8.87</div>
+          <div class="muted">out of 10.0 • Vignan's Institute of IT</div>
+        </div>
+        <div class="glass-card amber-edge bento-pad">
+          <div class="stat-label" style="color: var(--tertiary);">NATIONAL QUALIFICATION</div>
+          <div class="stat-val">GATE '26</div>
+          <div class="muted">Electronics &amp; Communication Engineering</div>
+        </div>
+      </div>
+
+      <div class="glass-card iris-edge bento-pad" style="margin-top: 14px;">
+        <div class="intern-row">
+          <div class="intern-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+          </div>
+          <div>
+            <div class="stat-label" style="color: var(--secondary);">RESEARCH INTERN • MAY – JULY 2026</div>
+            <div class="font-display" style="font-size: 1.2rem; font-weight: 600; margin-top: 2px;">Indian Institute of Technology (IIT) Bhubaneswar</div>
+            <div class="muted">School of Electrical &amp; Computer Sciences • Design of Basic Analog &amp; Digital ICs • Supervisor: Prof. Vijay Shankar Pasupureddi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-2" style="margin-top: 14px;">
+        <div class="glass-card bento-pad">
+          <div class="stat-label" style="color: var(--secondary);">LEADERSHIP</div>
+          <div class="font-display" style="font-size: 1.05rem; font-weight: 600; margin-top: 4px;">Treasurer, IEEE Signals &amp; Systems Society</div>
+          <div class="muted">Financial oversight &amp; executive coordination • 2024 – Present</div>
+        </div>
+        <div class="glass-card bento-pad">
+          <div class="stat-label" style="color: var(--primary);">ACADEMIC TOPPER</div>
+          <div class="font-display" style="font-size: 1.05rem; font-weight: 600; margin-top: 4px;">92.5% Intermediate (MPC)</div>
+          <div class="muted">Highest marks • A.P. Model School, Tamada (2021 – 2023)</div>
+        </div>
+      </div>
+
+      <div class="glass-card bento-pad" style="margin-top: 14px;">
+        <div class="stat-label" style="color: var(--secondary); margin-bottom: 6px;">SUMMARY</div>
+        <p class="muted" style="font-size: 0.92rem; line-height: 1.65;">
+          Electronics and Communication Engineering undergraduate with 8.87 CGPA and GATE 2026 qualification. Strong foundation in Analog and Digital Electronics, Circuit Theory, VLSI Design, Semiconductor Fundamentals, Microprocessors, and Embedded Systems. Experienced with Verilog HDL, RTL modeling, integrated circuit design, PCB design, Cadence Virtuoso, Microwind, KiCad, and MATLAB, plus C, C++, Python, and Data Structures. Seeking an entry-level Electronics Engineer opportunity in hardware design, semiconductors, embedded systems, and electronic circuit development.
+        </p>
+      </div>
+    </section>
+
+    <!-- FEATURED HARDWARE SHOWCASE -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Hardware Showcase</span>
+          <h2 class="section-title">Interactive Builds</h2>
+        </div>
+        <span class="pill-badge">2 SIMULATORS</span>
+      </div>
+      <div class="project-grid">
+        <article class="glass-card project-card mint-edge">
+          <div class="project-media">
+            <img src="assets/project_alu.jpg" alt="4-Bit Arithmetic Logic Unit 3D glass processor die" />
+            <span class="project-year">2026</span>
+          </div>
+          <div class="project-body">
+            <h3 class="font-display" style="font-size: 1.15rem;">4-Bit Arithmetic Logic Unit (ALU)</h3>
+            <p class="muted">Designed and simulated a 4-bit ALU using Verilog HDL to implement arithmetic and logical datapath operations.</p>
+            <div class="chip-row">
+              <span class="chip">Verilog HDL</span>
+              <span class="chip">RTL Modeling</span>
+              <span class="chip">Digital Logic</span>
+            </div>
+            <button class="project-link" data-open-lab="alu">Run Live Sandbox →</button>
+          </div>
+        </article>
+
+        <article class="glass-card project-card mint-edge">
+          <div class="project-media">
+            <img src="assets/project_robotics.jpg" alt="Ultrasonic autonomous sensor hardware render" />
+            <span class="project-year">2024</span>
+          </div>
+          <div class="project-body">
+            <h3 class="font-display" style="font-size: 1.15rem;">Movable Smart Dustbin</h3>
+            <p class="muted">Arduino-based automated waste management prototype featuring ultrasonic presence sensing, servo lid actuation, and L298N movement.</p>
+            <div class="chip-row">
+              <span class="chip">Arduino</span>
+              <span class="chip">Ultrasonic</span>
+              <span class="chip">Servo + L298N</span>
+            </div>
+            <button class="project-link" data-open-lab="dustbin">Run Live Sandbox →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE LABS + SKILL MATRIX -->
+    <section id="labs" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Workbench</span>
+          <h2 class="section-title">Interactive Labs</h2>
+        </div>
+        <span class="pill-badge">LIVE</span>
+      </div>
+      <div class="btn-row" style="margin-bottom: 14px;">
+        <button class="filter-chip active" id="tabAlu" data-lab="alu">4-Bit ALU Simulator</button>
+        <button class="filter-chip" id="tabDustbin" data-lab="dustbin">Movable Smart Dustbin</button>
+      </div>
+
+      <!-- ALU SIMULATOR -->
+      <div class="glass-card mint-edge bento-pad" id="panelAlu">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <div class="stat-label" style="color: var(--primary);">LIVE RTL SANDBOX</div>
+            <div class="font-display" style="font-size: 1.18rem; font-weight: 600;">4-Bit ALU Datapath</div>
+          </div>
+          <span class="pill-badge" id="aluOpcodeBadge" style="color: var(--primary);">OP 000</span>
+        </div>
+
+        <div class="sim-stage">
+          <svg viewBox="0 0 600 130" width="100%" height="120" aria-label="4-Bit ALU Datapath Diagram">
+            <line x1="95" y1="36" x2="250" y2="36" stroke="var(--primary)" stroke-width="3" />
+            <line x1="95" y1="94" x2="250" y2="94" stroke="var(--secondary)" stroke-width="3" />
+            <line x1="350" y1="65" x2="500" y2="65" stroke="var(--tertiary)" stroke-width="4" />
+            <path d="M250 16 L350 38 L350 92 L250 114 L250 78 L272 65 L250 52 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.2" />
+            <text x="12" y="34" fill="var(--primary)" font-family="JetBrains Mono" font-size="13" font-weight="600" id="svgA">A=6 (0110)</text>
+            <text x="12" y="99" fill="var(--secondary)" font-family="JetBrains Mono" font-size="13" font-weight="600" id="svgB">B=3 (0011)</text>
+            <text x="304" y="69" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="13" font-weight="700" id="svgOp">ADD</text>
+            <text x="510" y="61" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="15" font-weight="700" id="svgY">Y = 9</text>
+            <text x="510" y="80" fill="var(--muted)" font-family="JetBrains Mono" font-size="12" id="svgYBin">4'b1001</text>
+          </svg>
+        </div>
+
+        <div class="bit-row">
+          <div>
+            <div style="font-weight: 600; font-size: 0.9rem;">Input A (4-bit)</div>
+            <div class="muted font-mono" style="font-size: 0.72rem;" id="decA">DEC 6 • 0x6</div>
+          </div>
+          <div class="bit-group" id="bitsA"></div>
+        </div>
+
+        <div class="bit-row">
+          <div>
+            <div style="font-weight: 600; font-size: 0.9rem;">Input B (4-bit)</div>
+            <div class="muted font-mono" style="font-size: 0.72rem;" id="decB">DEC 3 • 0x3</div>
+          </div>
+          <div class="bit-group" id="bitsB"></div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <div class="muted font-mono" style="font-size: 0.72rem; margin-bottom: 8px;">Select ALU Opcode</div>
+          <div class="chip-row" id="aluOps"></div>
+        </div>
+
+        <div class="flag-grid">
+          <div class="flag-pill" id="flagCarry"><span>CARRY / BORROW</span><strong>0</strong></div>
+          <div class="flag-pill" id="flagZero"><span>ZERO FLAG</span><strong>0</strong></div>
+        </div>
+        <div class="code-box" id="aluVerilog"></div>
+      </div>
+
+      <!-- SMART DUSTBIN SIMULATOR -->
+      <div class="glass-card mint-edge bento-pad" id="panelDustbin" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <div class="stat-label" style="color: var(--primary);">EMBEDDED SANDBOX</div>
+            <div class="font-display" style="font-size: 1.18rem; font-weight: 600;">Ultrasonic + Servo + L298N</div>
+          </div>
+          <span class="pill-badge" id="servoBadge" style="color: var(--primary);">SERVO 90°</span>
+        </div>
+
+        <div class="sim-stage">
+          <svg viewBox="0 0 600 140" width="100%" height="132" aria-label="Smart Dustbin Schematic">
+            <rect x="90" y="54" width="90" height="68" rx="10" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2.5" />
+            <circle cx="110" cy="126" r="8" fill="var(--tertiary)" />
+            <circle cx="160" cy="126" r="8" fill="var(--tertiary)" />
+            <g id="binLid" style="transform-origin: 90px 51px; transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);">
+              <line x1="90" y1="51" x2="180" y2="51" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" />
+            </g>
+            <!-- Animated ultrasonic pulse arcs -->
+            <path class="sonar-arc" d="M196 74 A22 22 0 0 1 196 102" fill="none" stroke="var(--primary)" stroke-width="2.5" />
+            <path class="sonar-arc d2" d="M196 74 A22 22 0 0 1 196 102" fill="none" stroke="var(--primary)" stroke-width="2.5" />
+            <path class="sonar-arc d3" d="M196 74 A22 22 0 0 1 196 102" fill="none" stroke="var(--primary)" stroke-width="2.5" />
+            <text x="580" y="52" text-anchor="end" fill="var(--primary)" font-family="JetBrains Mono" font-size="14" font-weight="700" id="svgLidText">LID OPEN (90°)</text>
+            <text x="580" y="76" text-anchor="end" fill="var(--secondary)" font-family="JetBrains Mono" font-size="12" id="svgPingText">Ping: 28 cm</text>
+            <text x="580" y="100" text-anchor="end" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="12" id="svgMotorText">HOLDING (Lid Open)</text>
+          </svg>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:0.84rem;">
+            <span>HC-SR04 Ultrasonic Distance</span>
+            <span class="font-mono" style="color:var(--primary);" id="distLabel">28 cm (&le; 35 cm opens)</span>
+          </div>
+          <input type="range" id="distSlider" min="5" max="150" value="28" />
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <div style="font-weight: 500; font-size: 0.9rem;">Chassis Drive (L298N Enable)</div>
+            <div class="muted" style="font-size: 0.78rem;">Auto-holds motors while lid is open</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="driveToggle" checked />
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div class="switch-row">
+          <div>
+            <div style="font-weight: 500; font-size: 0.9rem;">Front Obstacle Detected</div>
+            <div class="muted" style="font-size: 0.78rem;">Reverses right wheel on L298N to steer clear</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="obstacleToggle" />
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div class="code-box" id="dustbinPins"></div>
+      </div>
+
+      <!-- SKILL MATRIX -->
+      <div class="section-head" style="margin-top: 32px;">
+        <div>
+          <span class="section-kicker">Capabilities</span>
+          <h2 class="section-title">Technical Stack</h2>
+        </div>
+      </div>
+      <div class="chip-row" id="skillFilters" style="margin-bottom: 14px;"></div>
+      <div class="bento-2" id="skillGrid"></div>
+    </section>
+
+    <!-- TRACK / TIMELINE / AWARDS / CERTIFICATIONS -->
+    <section id="track" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Journey</span>
+          <h2 class="section-title">Experience &amp; Education</h2>
+        </div>
+        <span class="pill-badge">2021–2026</span>
+      </div>
+
+      <div class="timeline-stack">
+        <div class="glass-card mint-edge bento-pad">
+          <div class="dot-row"><span class="dot" style="background:var(--primary);"></span><span class="stat-label" style="color:var(--primary);">2026 • MAY – JULY</span></div>
+          <div class="font-display" style="font-size:1.12rem;font-weight:600;">Indian Institute of Technology (IIT) Bhubaneswar</div>
+          <div style="color:var(--primary);font-size:0.88rem;font-weight:600;margin:2px 0;">Research Intern • School of Electrical &amp; Computer Sciences</div>
+          <div class="muted" style="margin-bottom:8px;">Bhubaneswar, Odisha • Supervisor: Prof. Vijay Shankar Pasupureddi</div>
+          <div class="muted">› Worked on the Design of Basic Analog and Digital Integrated Circuits.</div>
+          <div class="muted">› Gained research exposure to fundamental analog and digital IC design concepts.</div>
+        </div>
+
+        <div class="glass-card iris-edge bento-pad">
+          <div class="dot-row"><span class="dot" style="background:var(--secondary);"></span><span class="stat-label" style="color:var(--secondary);">2024 – PRESENT</span></div>
+          <div class="font-display" style="font-size:1.12rem;font-weight:600;">Treasurer, IEEE Signals and Systems Society</div>
+          <div style="color:var(--secondary);font-size:0.88rem;font-weight:600;margin:2px 0;">Vignan's Institute of Information Technology</div>
+          <div class="muted">Financial oversight and executive coordination.</div>
+        </div>
+
+        <div class="glass-card amber-edge bento-pad">
+          <div class="dot-row"><span class="dot" style="background:var(--tertiary);"></span><span class="stat-label" style="color:var(--tertiary);">2023 – PRESENT</span></div>
+          <div class="font-display" style="font-size:1.12rem;font-weight:600;">Vignan's Institute of Information Technology</div>
+          <div style="color:var(--tertiary);font-size:0.88rem;font-weight:600;margin:2px 0;">B.Tech in Electronics and Communication Engineering</div>
+          <div class="muted">Visakhapatnam, Andhra Pradesh • Current CGPA: 8.87 / 10.0</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:88.7%;background:var(--tertiary);"></div></div>
+        </div>
+
+        <div class="glass-card amber-edge bento-pad">
+          <div class="dot-row"><span class="dot" style="background:var(--tertiary);"></span><span class="stat-label" style="color:var(--tertiary);">2021 – 2023</span></div>
+          <div class="font-display" style="font-size:1.12rem;font-weight:600;">A.P. Model School and Junior College</div>
+          <div style="color:var(--tertiary);font-size:0.88rem;font-weight:600;margin:2px 0;">Intermediate (MPC)</div>
+          <div class="muted">Tamada, Andhra Pradesh • Percentage: 92.5%</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:92.5%;background:var(--tertiary);"></div></div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top: 32px;">
+        <div>
+          <span class="section-kicker">Recognition</span>
+          <h2 class="section-title">Awards &amp; Milestones</h2>
+        </div>
+        <span class="pill-badge">4 HONORS</span>
+      </div>
+      <div class="bento-2">
+        <div class="glass-card bento-pad">
+          <div class="stat-label" style="color:var(--tertiary);">NATIONAL</div>
+          <div class="font-display" style="font-weight:600;margin:4px 0;">GATE 2026 Qualified</div>
+          <div class="muted">Electronics and Communication Engineering (ECE).</div>
+        </div>
+        <div class="glass-card bento-pad">
+          <div class="stat-label" style="color:var(--tertiary);">1ST PLACE</div>
+          <div class="font-display" style="font-weight:600;margin:4px 0;">MBA Ignite Ideathon Winner</div>
+          <div class="muted">First place team against 40+ competing teams.</div>
+        </div>
+        <div class="glass-card bento-pad">
+          <div class="stat-label" style="color:var(--tertiary);">SILVER MEDAL</div>
+          <div class="font-display" style="font-weight:600;margin:4px 0;">State-Level Medalist — IOM</div>
+          <div class="muted">International Olympiad of Mathematics.</div>
+        </div>
+        <div class="glass-card bento-pad">
+          <div class="stat-label" style="color:var(--tertiary);">TOPPER</div>
+          <div class="font-display" style="font-weight:600;margin:4px 0;">Intermediate Academic Topper</div>
+          <div class="muted">Highest marks at A.P. Model School (92.5%).</div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top: 32px;">
+        <div>
+          <span class="section-kicker">Verified</span>
+          <h2 class="section-title">Certifications</h2>
+        </div>
+        <span class="pill-badge" id="certCountBadge">7 SHOWN</span>
+      </div>
+      <div class="chip-row" id="certFilters" style="margin-bottom: 14px;"></div>
+      <div class="timeline-stack" id="certList"></div>
+    </section>
+
+    <!-- RESUME & CONTACT -->
+    <section id="resume" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Connect</span>
+          <h2 class="section-title">Contact &amp; Resume PDF</h2>
+        </div>
+      </div>
+      <div class="glass-card mint-edge bento-pad" style="margin-bottom: 16px;">
+        <div class="contact-row">
+          <a href="tel:+916301170237" style="text-decoration:none;color:inherit;flex:1;">
+            <div class="stat-label" style="color:var(--muted);">PHONE</div>
+            <div style="font-weight:600;">+91 6301170237</div>
+          </a>
+          <button class="filter-chip" data-copy="+91 6301170237" data-label="Phone">Copy</button>
+        </div>
+        <div class="contact-row">
+          <a href="mailto:alupanamuralireddy@gmail.com" style="text-decoration:none;color:inherit;flex:1;">
+            <div class="stat-label" style="color:var(--muted);">EMAIL</div>
+            <div style="font-weight:600;word-break:break-word;">alupanamuralireddy@gmail.com</div>
+          </a>
+          <button class="filter-chip" data-copy="alupanamuralireddy@gmail.com" data-label="Email">Copy</button>
+        </div>
+        <div class="btn-row" style="margin-top: 14px;">
+          <a href="assets/resume_murali_reddy.pdf" download="Alupana_Murali_Reddy_Resume.pdf" class="btn-primary">Download Resume PDF</a>
+          <a href="assets/resume_murali_reddy.pdf" target="_blank" rel="noopener" class="btn-outline-theme">Open in New Tab</a>
+        </div>
+      </div>
+
+      <div class="glass-card bento-pad">
+        <iframe class="pdf-frame" src="assets/resume_murali_reddy.pdf" title="Alupana Murali Reddy Resume PDF"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING GLASS CAPSULE DOCK -->
+  <div class="dock-wrap">
+    <nav class="dock" aria-label="Primary navigation">
+      <a href="#home" class="active" data-nav="home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="#labs" data-nav="labs">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>Labs</span>
+      </a>
+      <a href="#track" data-nav="track">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Track</span>
+      </a>
+      <a href="#resume" data-nav="resume">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Resume</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    const toast = document.getElementById("toast");
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    // Theme toggle
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+    });
+
+    // Share button
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const text = "Alupana Murali Reddy — ECE & VLSI Engineering Portfolio (8.87 CGPA, GATE 2026 Qualified, IIT Bhubaneswar Research Intern)";
+      if (navigator.share) {
+        try { await navigator.share({ title: "Murali Reddy Portfolio", text, url: window.location.href }); return; } catch (_) {}
+      }
+      navigator.clipboard?.writeText(window.location.href);
+      showToast("Portfolio link copied");
+    });
+
+    // Copy buttons
+    document.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(btn.dataset.copy);
+        showToast(`${btn.dataset.label} copied`);
+      });
+    });
+
+    // Active dock nav tracking
+    const navLinks = Array.from(document.querySelectorAll(".dock a"));
+    const sections = ["home", "labs", "track", "resume"].map(id => document.getElementById(id));
+    window.addEventListener("scroll", () => {
+      let current = "home";
+      for (const sec of sections) {
+        if (sec && sec.getBoundingClientRect().top <= 200) current = sec.id;
+      }
+      navLinks.forEach(a => a.classList.toggle("active", a.dataset.nav === current));
+    }, { passive: true });
+
+    // Lab switching
+    const tabAlu = document.getElementById("tabAlu");
+    const tabDustbin = document.getElementById("tabDustbin");
+    const panelAlu = document.getElementById("panelAlu");
+    const panelDustbin = document.getElementById("panelDustbin");
+    function setActiveLab(lab) {
+      const isAlu = lab === "alu";
+      tabAlu.classList.toggle("active", isAlu);
+      tabDustbin.classList.toggle("active", !isAlu);
+      panelAlu.style.display = isAlu ? "" : "none";
+      panelDustbin.style.display = isAlu ? "none" : "";
+    }
+    tabAlu.addEventListener("click", () => setActiveLab("alu"));
+    tabDustbin.addEventListener("click", () => setActiveLab("dustbin"));
+    document.querySelectorAll("[data-open-lab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setActiveLab(btn.dataset.openLab);
+        document.getElementById("labs").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // 4-Bit ALU Simulator
+    const ALU_OPS = [
+      { key: "ADD", code: "000", expr: "A + B" },
+      { key: "SUB", code: "001", expr: "A - B" },
+      { key: "AND", code: "010", expr: "A & B" },
+      { key: "OR",  code: "011", expr: "A | B" },
+      { key: "XOR", code: "100", expr: "A ^ B" },
+      { key: "NOT A", code: "101", expr: "~A" },
+      { key: "SHL A", code: "110", expr: "A << 1" },
+      { key: "A > B", code: "111", expr: "(A > B) ? 4'd1 : 4'd0" }
+    ];
+    let aluA = 6, aluB = 3, aluOp = ALU_OPS[0];
+
+    function renderAlu() {
+      const bin = n => n.toString(2).padStart(4, "0");
+      let raw = 0, carry = false;
+      switch (aluOp.key) {
+        case "ADD": raw = aluA + aluB; carry = raw > 15; break;
+        case "SUB": raw = aluA - aluB; carry = aluA < aluB; break;
+        case "AND": raw = aluA & aluB; break;
+        case "OR":  raw = aluA | aluB; break;
+        case "XOR": raw = aluA ^ aluB; break;
+        case "NOT A": raw = (~aluA) & 15; break;
+        case "SHL A": raw = aluA << 1; carry = (aluA & 8) !== 0; break;
+        case "A > B": raw = aluA > aluB ? 1 : 0; break;
+      }
+      const res = raw & 15;
+      const zero = res === 0;
+
+      document.getElementById("aluOpcodeBadge").textContent = `OP ${aluOp.code}`;
+      document.getElementById("svgA").textContent = `A=${aluA} (${bin(aluA)})`;
+      document.getElementById("svgB").textContent = `B=${aluB} (${bin(aluB)})`;
+      document.getElementById("svgOp").textContent = aluOp.key;
+      document.getElementById("svgY").textContent = `Y = ${res}`;
+      document.getElementById("svgYBin").textContent = `4'b${bin(res)}`;
+      document.getElementById("decA").textContent = `DEC ${aluA} • 0x${aluA.toString(16).toUpperCase()}`;
+      document.getElementById("decB").textContent = `DEC ${aluB} • 0x${aluB.toString(16).toUpperCase()}`;
+
+      const bitsAEl = document.getElementById("bitsA");
+      const bitsBEl = document.getElementById("bitsB");
+      bitsAEl.innerHTML = "";
+      bitsBEl.innerHTML = "";
+      for (let bit = 3; bit >= 0; bit--) {
+        const ba = document.createElement("button");
+        const hiA = (aluA >> bit) & 1;
+        ba.className = "bit-btn" + (hiA ? " high-a" : "");
+        ba.textContent = hiA;
+        ba.onclick = () => { aluA ^= (1 << bit); renderAlu(); };
+        bitsAEl.appendChild(ba);
+
+        const bb = document.createElement("button");
+        const hiB = (aluB >> bit) & 1;
+        bb.className = "bit-btn" + (hiB ? " high-b" : "");
+        bb.textContent = hiB;
+        bb.onclick = () => { aluB ^= (1 << bit); renderAlu(); };
+        bitsBEl.appendChild(bb);
+      }
+
+      const opsEl = document.getElementById("aluOps");
+      opsEl.innerHTML = "";
+      ALU_OPS.forEach(op => {
+        const btn = document.createElement("button");
+        btn.className = "filter-chip" + (aluOp.key === op.key ? " active" : "");
+        btn.textContent = op.key;
+        btn.onclick = () => { aluOp = op; renderAlu(); };
+        opsEl.appendChild(btn);
+      });
+
+      const fc = document.getElementById("flagCarry");
+      const fz = document.getElementById("flagZero");
+      fc.classList.toggle("on", carry);
+      fc.querySelector("strong").textContent = carry ? "1" : "0";
+      fz.classList.toggle("on", zero);
+      fz.querySelector("strong").textContent = zero ? "1" : "0";
+
+      document.getElementById("aluVerilog").textContent =
+`always @(*) case(op)
+  3'b${aluOp.code}: {carry, Y} = ${aluOp.expr};
+endcase // Y = 4'b${bin(res)} (${res})`;
+    }
+    renderAlu();
+
+    // Smart Dustbin Simulator
+    const distSlider = document.getElementById("distSlider");
+    const driveToggle = document.getElementById("driveToggle");
+    const obstacleToggle = document.getElementById("obstacleToggle");
+    function renderDustbin() {
+      const dist = Number(distSlider.value);
+      const lidOpen = dist <= 35;
+      const drive = driveToggle.checked;
+      const obs = obstacleToggle.checked;
+      const angle = lidOpen ? 90 : 0;
+      const mode = !drive ? "STANDBY (H-Bridge Idle)"
+        : lidOpen ? "HOLDING (Lid Open)"
+        : obs ? "AVOIDANCE TURN (Right Reverse)"
+        : "CRUISE FORWARD";
+      const pins = (!drive || lidOpen) ? "IN1=0 IN2=0 | IN3=0 IN4=0"
+        : obs ? "IN1=1 IN2=0 | IN3=0 IN4=1"
+        : "IN1=1 IN2=0 | IN3=1 IN4=0";
+
+      document.getElementById("servoBadge").textContent = `SERVO ${angle}°`;
+      document.getElementById("binLid").style.transform = `rotate(-${angle}deg)`;
+      document.getElementById("svgLidText").textContent = lidOpen ? "LID OPEN (90°)" : "LID CLOSED (0°)";
+      document.getElementById("svgPingText").textContent = `Ping: ${dist} cm`;
+      document.getElementById("svgMotorText").textContent = mode;
+      document.getElementById("distLabel").textContent = `${dist} cm (<= 35 cm opens)`;
+      document.getElementById("dustbinPins").textContent =
+`L298N: ${pins}
+Servo PWM: ${lidOpen ? "2000us (90°)" : "1000us (0°)"}`;
+    }
+    [distSlider, driveToggle, obstacleToggle].forEach(el => el.addEventListener("input", renderDustbin));
+    renderDustbin();
+
+    // Technical Skills Matrix
+    const SKILL_CATS = [
+      { id: "vlsi", label: "VLSI / RTL", title: "VLSI & Hardware Design", items: ["VLSI Design", "Verilog HDL", "RTL Modeling", "Integrated Circuit Design", "Combinational & Sequential Logic", "Physical Design Fundamentals"] },
+      { id: "eda", label: "EDA / PCB", title: "PCB Design & Simulation", items: ["Cadence Virtuoso", "KiCad", "Microwind", "MATLAB"] },
+      { id: "embedded", label: "Embedded", title: "Embedded Systems", items: ["Arduino", "8086 Microprocessor", "Ultrasonic Sensors", "Servo Motors", "Motor Drivers (L298N)"] },
+      { id: "elec", label: "Electronics", title: "Electronics Fundamentals", items: ["Analog Electronics", "Digital Electronics", "Network Analysis", "Electronic Devices", "Semiconductor Fundamentals"] },
+      { id: "code", label: "Code", title: "Programming Languages", items: ["C", "C++", "Python"] },
+      { id: "core", label: "Core ECE", title: "Core Competencies", items: ["Data Structures", "Digital Signal Processing", "Signals & Systems", "Control Systems"] }
+    ];
+    let skillFilter = "all";
+    function renderSkills() {
+      const fEl = document.getElementById("skillFilters");
+      fEl.innerHTML = "";
+      [{ id: "all", label: "All Domains" }, ...SKILL_CATS].forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "filter-chip" + (skillFilter === c.id ? " active" : "");
+        btn.textContent = c.label;
+        btn.onclick = () => { skillFilter = c.id; renderSkills(); };
+        fEl.appendChild(btn);
+      });
+      const gEl = document.getElementById("skillGrid");
+      gEl.innerHTML = "";
+      SKILL_CATS.filter(c => skillFilter === "all" || c.id === skillFilter).forEach(cat => {
+        const card = document.createElement("div");
+        card.className = "glass-card bento-pad";
+        card.innerHTML = `<div class="font-display" style="font-weight:600;margin-bottom:10px;">${cat.title}</div>
+          <div class="chip-row">${cat.items.map(s => `<span class="chip">${s}</span>`).join("")}</div>`;
+        gEl.appendChild(card);
+      });
+    }
+    renderSkills();
+
+    // Certifications
+    const CERTS = [
+      { title: "Foundation – Physical Design", issuer: "Maven Silicon", meta: "October 2026", cat: "VLSI" },
+      { title: "MSME Skill Development Program (VLSI Design)", issuer: "MSME Intensive Workshop", meta: "1-Month VLSI Design Flows", cat: "VLSI" },
+      { title: "Digital Electronic Circuits", issuer: "NPTEL, IIT Kharagpur", meta: "Elite • Score: 63%", cat: "Circuits" },
+      { title: "VLSI for Beginners", issuer: "NIELIT, Calicut", meta: "Certified", cat: "VLSI" },
+      { title: "Data Structures in C++", issuer: "Scaler Topics", meta: "Programming", cat: "Software" },
+      { title: "Python Essentials 1 & 2", issuer: "Cisco Networking Academy", meta: "Programming", cat: "Software" },
+      { title: "MATLAB Onramp", issuer: "MathWorks", meta: "Simulation", cat: "Circuits" }
+    ];
+    let certFilter = "All";
+    function renderCerts() {
+      const fEl = document.getElementById("certFilters");
+      fEl.innerHTML = "";
+      ["All", "VLSI", "Circuits", "Software"].forEach(f => {
+        const btn = document.createElement("button");
+        btn.className = "filter-chip" + (certFilter === f ? " active" : "");
+        btn.textContent = f;
+        btn.onclick = () => { certFilter = f; renderCerts(); };
+        fEl.appendChild(btn);
+      });
+      const shown = certFilter === "All" ? CERTS : CERTS.filter(c => c.cat === certFilter);
+      document.getElementById("certCountBadge").textContent = `${shown.length} SHOWN`;
+      document.getElementById("certList").innerHTML = shown.map(c => `
+        <div class="glass-card bento-pad" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <div style="font-weight:600;font-size:0.95rem;">${c.title}</div>
+            <div class="muted">${c.issuer} • ${c.meta}</div>
+          </div>
+          <span class="chip">${c.cat}</span>
+        </div>`).join("");
+    }
+    renderCerts();
+  </script>
+</body>
+</html>
