@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Murali Portfolio</string>
+    <string name="nav_overview">Home</string>
+    <string name="nav_credentials">Track</string>
+    <string name="nav_projects">Labs</string>
+    <string name="nav_resume">Resume</string>
+    <string name="toggle_theme_desc">Toggle dark or light theme</string>
+    <string name="share_portfolio_desc">Share portfolio summary</string>
+    <string name="call_action">Call</string>
+    <string name="email_action">Email</string>
+    <string name="copy_email_action">Copy Email</string>
+    <string name="copy_phone_action">Copy Phone</string>
+    <string name="share_pdf_action">Share PDF</string>
+    <string name="view_resume_cta">View Full Resume PDF</string>
+    <string name="explore_labs_cta">Interactive Hardware Labs</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+</resources>

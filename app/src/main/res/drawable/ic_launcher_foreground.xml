@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- IC Pins Top & Bottom -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M39,24h4v8h-4z M52,24h4v8h-4z M65,24h4v8h-4z M39,76h4v8h-4z M52,76h4v8h-4z M65,76h4v8h-4z" />
+    <!-- IC Pins Left & Right -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M24,39h8v4h-8z M24,52h8v4h-8z M24,65h8v4h-8z M76,39h8v4h-8z M76,52h8v4h-8z M76,65h8v4h-8z" />
+    <!-- Silicon Die Body -->
+    <path
+        android:fillColor="#0F2537"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="2.8"
+        android:pathData="M34,30h40c2.2,0 4,1.8 4,4v40c0,2.2 -1.8,4 -4,4H34c-2.2,0 -4,-1.8 -4,-4V34c0,-2.2 1.8,-4 4,-4z" />
+    <!-- Bold Monogram M inside IC Die -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M39,65V43h5.5l9.5,13l9.5,-13H69v22h-5.2V51.8l-8.2,11.2h-3.2L44.2,51.8V65H39z" />
+    <!-- Copper Corner Pin-1 Dot -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M37,35.5a2,2 0 1,0 4,0a2,2 0 1,0 -4,0" />
+</vector>

@@ -1,0 +1,6 @@
+{
+  "name": "Murali Portfolio",
+  "description": "Engineering portfolio of Alupana Murali Reddy, Electronics & Communication Engineering undergraduate specializing in VLSI design, RTL modeling, and embedded systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
